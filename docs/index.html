@@ -1012,6 +1012,14 @@
                                 <td><code>Dump::isHtml()</code></td>
                                 <td>查询当前是否以 HTML 格式输出。</td>
                             </tr>
+                            <tr>
+                                <td><code>Dump::setMaxOutputLength(int $bytes)</code></td>
+                                <td>限制单个变量的输出字节数，超出部分截断并提示，<code>0</code> 表示不限制。</td>
+                            </tr>
+                            <tr>
+                                <td><code>Dump::setExitCode(int $code)</code></td>
+                                <td>设置 <code>pd()</code> 终止脚本时的退出码，默认 <code>0</code>。</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
