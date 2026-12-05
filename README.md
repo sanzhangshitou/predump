@@ -54,13 +54,7 @@ composer test
 
 ## 更新日志
 
-### 1.1.0
-
-- 自动适配 CLI 与浏览器输出，无需手动补 `<pre>`
-- HTML 输出增加转义，修复特殊字符破坏页面的问题
-- 支持一次打印多个变量
-- 新增 `Dump::format()`、`Dump::setHtml()`、`Dump::isHtml()`
-- 测试脚本可在无 Composer 依赖时直接运行
+详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## License
 
