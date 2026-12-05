@@ -3,14 +3,25 @@
 use Dswl\Predump\common\Dump;
 
 if (!function_exists('p')) {
-    function p($obj = null)
+    /**
+     * 格式化打印一个或多个变量。
+     *
+     * @param mixed ...$vars
+     */
+    function p(...$vars): void
     {
-        Dump::p($obj);
+        Dump::p(...$vars);
     }
 }
+
 if (!function_exists('pd')) {
-    function pd($obj = null)
+    /**
+     * 格式化打印一个或多个变量后终止脚本。
+     *
+     * @param mixed ...$vars
+     */
+    function pd(...$vars)
     {
-        Dump::pd($obj);
+        Dump::pd(...$vars);
     }
 }
