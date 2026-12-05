@@ -6,10 +6,11 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="predump — 轻量 PHP 变量格式化打印工具，自动适配 CLI 与浏览器，HTML 自动转义，零依赖。">
-    <meta name="theme-color" content="#f6f7fb">
+    <meta name="theme-color" content="#f6f7fb" id="theme-color">
     <title>predump — PHP 变量格式化打印</title>
     <style>
         :root {
+            color-scheme: light;
             --bg: #f6f7fb;
             --nav-bg: rgba(246, 247, 251, .76);
             --panel: #ffffff;
@@ -29,6 +30,7 @@
         }
 
         [data-theme="dark"] {
+            color-scheme: dark;
             --bg: #070a12;
             --nav-bg: rgba(7, 10, 18, .74);
             --panel: #0d1220;
@@ -56,6 +58,8 @@
         html {
             scroll-behavior: smooth;
             scroll-padding-top: 90px;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
         body {
@@ -84,6 +88,11 @@
             color: inherit;
         }
 
+        a,
+        button {
+            -webkit-tap-highlight-color: transparent;
+        }
+
         code,
         pre {
             font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -100,6 +109,8 @@
             max-width: 1120px;
             margin: 0 auto;
             padding: 0 24px;
+            padding-left: max(24px, env(safe-area-inset-left));
+            padding-right: max(24px, env(safe-area-inset-right));
         }
 
         /* 导航 */
@@ -213,7 +224,7 @@
             grid-template-columns: 1.02fr 1fr;
             align-items: center;
             gap: 48px;
-            padding: 76px 24px 56px;
+            padding: 76px 0 56px;
         }
 
         .badge {
@@ -278,6 +289,8 @@
             white-space: nowrap;
             overflow: auto;
             scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
         }
 
         .install code::-webkit-scrollbar {
@@ -420,6 +433,8 @@
             font-size: 12.5px;
             line-height: 1.75;
             color: var(--code-text);
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
         }
 
         .tok-c {
@@ -449,7 +464,7 @@
 
         /* 通用区块 */
         .section {
-            padding: 64px 24px;
+            padding: 64px 0;
         }
 
         .section-head {
@@ -485,7 +500,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 16px;
-            padding: 0 24px 24px;
+            padding: 0 0 24px;
         }
 
         .card {
@@ -571,11 +586,15 @@
             font-size: 13px;
             line-height: 1.8;
             color: var(--code-text);
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
         }
 
         /* API 表格 */
         .table-wrap {
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
             border: 1px solid var(--line);
             border-radius: 16px;
             background: var(--panel);
@@ -583,6 +602,7 @@
 
         table {
             width: 100%;
+            min-width: 560px;
             border-collapse: collapse;
             font-size: 14px;
         }
@@ -715,12 +735,58 @@
         }
 
         @media (max-width: 680px) {
+            .nav-inner {
+                height: 60px;
+                gap: 8px;
+            }
+
             .nav-links a:not(.nav-gh) {
                 display: none;
             }
 
+            .nav-links a {
+                padding: 10px;
+            }
+
+            .icon-btn {
+                width: 40px;
+                height: 40px;
+                margin-left: 2px;
+            }
+
+            .hero {
+                padding-top: 44px;
+                padding-bottom: 40px;
+                gap: 28px;
+            }
+
+            h1 {
+                font-size: clamp(2rem, 8.8vw, 2.6rem);
+            }
+
+            .lead {
+                font-size: 15.5px;
+                margin-bottom: 20px;
+            }
+
+            .install {
+                max-width: none;
+            }
+
+            .install code {
+                font-size: 12.5px;
+            }
+
             .window-body {
                 grid-template-columns: 1fr;
+            }
+
+            .pane {
+                padding: 14px 16px;
+            }
+
+            .pane pre {
+                font-size: 12px;
             }
 
             .pane + .pane {
@@ -728,24 +794,102 @@
                 border-top: 1px solid var(--code-line);
             }
 
+            .section {
+                padding-top: 48px;
+                padding-bottom: 48px;
+            }
+
+            .section-head {
+                margin-bottom: 24px;
+            }
+
             .features {
                 grid-template-columns: 1fr;
-                padding-left: 0;
-                padding-right: 0;
+                gap: 12px;
             }
 
-            .section {
-                padding-left: 0;
-                padding-right: 0;
+            .card {
+                padding: 20px;
             }
 
-            .hero {
-                padding-left: 0;
-                padding-right: 0;
+            .usage-grid {
+                gap: 12px;
+            }
+
+            .code-card pre {
+                padding: 14px 16px;
+                font-size: 12.5px;
+            }
+
+            th,
+            td {
+                padding: 12px 14px;
             }
 
             .footer {
-                padding-bottom: 28px;
+                padding: 24px 0 32px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .wrap {
+                padding-left: max(16px, env(safe-area-inset-left));
+                padding-right: max(16px, env(safe-area-inset-right));
+            }
+
+            .brand {
+                font-size: 15px;
+                gap: 8px;
+            }
+
+            .logo {
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
+            }
+
+            h1 {
+                font-size: clamp(1.85rem, 9vw, 2.2rem);
+            }
+
+            .badge {
+                font-size: 12px;
+            }
+
+            .install {
+                gap: 8px;
+                padding: 6px 6px 6px 12px;
+            }
+
+            .install code {
+                font-size: 11.5px;
+            }
+
+            .copy-btn {
+                padding: 8px 11px;
+            }
+
+            .pane {
+                padding: 12px 14px;
+            }
+
+            .pane pre {
+                font-size: 11.5px;
+            }
+
+            .code-card pre {
+                font-size: 12px;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                gap: 14px;
             }
         }
     </style>
@@ -842,7 +986,7 @@
                     <h2>调试所需，恰到好处</h2>
                     <p>只做一件事，并把边界情况处理好，不引入任何第三方依赖。</p>
                 </div>
-                <div class="features" style="padding-left:0;padding-right:0;">
+                <div class="features">
                     <article class="card">
                         <span class="card-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -1045,11 +1189,15 @@
             var root = document.documentElement;
             var toggle = document.getElementById('theme-toggle');
             var nav = document.getElementById('nav');
+            var themeColor = document.getElementById('theme-color');
             var media = window.matchMedia('(prefers-color-scheme: dark)');
 
             function applyTheme(theme) {
                 root.setAttribute('data-theme', theme);
                 toggle.setAttribute('aria-label', theme === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+                if (themeColor) {
+                    themeColor.setAttribute('content', theme === 'dark' ? '#070a12' : '#f6f7fb');
+                }
             }
 
             var saved = null;
