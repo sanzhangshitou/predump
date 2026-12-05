@@ -2,7 +2,6 @@
     "name": "dswl/predump",
     "description": "轻量 PHP 变量格式化打印工具，自动适配 CLI 与浏览器并转义 HTML",
     "type": "library",
-    "version": "1.1.0",
     "keywords": [
         "dump",
         "debug",
@@ -11,6 +10,11 @@
         "php"
     ],
     "license": "MIT",
+    "homepage": "https://github.com/sanzhangshitou/predump",
+    "support": {
+        "issues": "https://github.com/sanzhangshitou/predump/issues",
+        "source": "https://github.com/sanzhangshitou/predump"
+    },
     "require": {
         "php": ">=7.2"
     },

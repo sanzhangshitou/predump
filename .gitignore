@@ -1,3 +1,29 @@
+# Composer
 /vendor/
-composer.lock
-.idea
+/composer.lock
+/composer.phar
+/auth.json
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.iml
+
+# 测试与静态分析缓存
+.phpunit.result.cache
+.phpunit.cache/
+.php-cs-fixer.cache
+.phpstan.cache/
+/build/
+/coverage/
+
+# 日志与系统临时文件
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# 本地环境配置
+.env
+.env.*
+!.env.example
