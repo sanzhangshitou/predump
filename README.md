@@ -1,5 +1,9 @@
 # predump
 
+[![CI](https://github.com/sanzhangshitou/predump/actions/workflows/ci.yml/badge.svg)](https://github.com/sanzhangshitou/predump/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/tag/sanzhangshitou/predump?label=version)](https://github.com/sanzhangshitou/predump/tags)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 轻量 PHP 变量格式化打印工具，自动适配命令行与浏览器，无第三方依赖。
 
 ## 安装
@@ -47,6 +51,7 @@ p($request->all(), $user, $errors);
 - 支持一次打印多个变量，未传参数时打印 `null`
 - 可通过 `Dump::format()` 获取字符串，便于日志或接口调试
 - 支持限制输出长度与自定义退出码，避免超大变量拖垮页面或日志
+- 截断时保留完整 UTF-8 字符，并兼容 Xdebug 的 HTML 输出
 - 兼容 PHP 7.2+，无第三方依赖
 
 ## 测试

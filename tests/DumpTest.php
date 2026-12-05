@@ -91,6 +91,17 @@ class DumpTest extends TestCase
         $this->assertLessThan(200, strlen($output));
     }
 
+    public function testTruncationKeepsUtf8CharactersIntact(): void
+    {
+        Dump::setHtml(false);
+        Dump::setMaxOutputLength(40);
+
+        $output = Dump::format(str_repeat('中文', 50));
+
+        $this->assertStringContainsString('输出已截断', $output);
+        $this->assertSame(1, preg_match('//u', $output));
+    }
+
     public function testPdTerminatesWithConfiguredExitCode(): void
     {
         if (!function_exists('exec')) {
