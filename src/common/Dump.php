@@ -161,7 +161,7 @@ class Dump
 
         if (self::$maxOutputLength > 0 && strlen($dump) > self::$maxOutputLength) {
             $originalLength = strlen($dump);
-            $dump = substr($dump, 0, self::$maxOutputLength)
+            $dump = self::truncateUtf8($dump, self::$maxOutputLength)
                 . "\n... 输出已截断（原始长度 " . $originalLength . " 字节）\n";
         }
 
@@ -169,6 +169,39 @@ class Dump
             return $dump;
         }
 
+        // Xdebug 在 Web 环境下会直接输出 HTML，避免二次包裹与转义
+        if (self::isXdebugHtmlDump($dump)) {
+            return $dump;
+        }
+
         return '<pre>' . htmlspecialchars($dump, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</pre>' . PHP_EOL;
+    }
+
+    /**
+     * 按字节长度截断字符串，并保留完整的 UTF-8 字符。
+     */
+    private static function truncateUtf8(string $value, int $length): string
+    {
+        if (function_exists('mb_strcut')) {
+            return (string) mb_strcut($value, 0, $length, 'UTF-8');
+        }
+
+        $truncated = substr($value, 0, $length);
+
+        // 无 mbstring 时，逐字节回退被截断的多字节字符
+        for ($i = 0; $i < 4 && $truncated !== '' && preg_match('//u', $truncated) !== 1; $i++) {
+            $truncated = substr($truncated, 0, -1);
+        }
+
+        return $truncated;
+    }
+
+    /**
+     * 判断 var_dump 的结果是否已是 Xdebug 生成的 HTML。
+     */
+    private static function isXdebugHtmlDump(string $dump): bool
+    {
+        return strpos($dump, "<pre class='xdebug-var-dump'") === 0
+            || strpos($dump, '<pre class="xdebug-var-dump"') === 0;
     }
 }
