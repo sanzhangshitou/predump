@@ -8,7 +8,7 @@ namespace Dswl\Predump\common;
  * 变量格式化打印工具。
  *
  * 在浏览器环境下输出 HTML（自动转义，避免 var_dump 内容破坏页面），
- * 在 CLI / phpdbg 环境下输出纯文本，无需手动加 <pre>。
+ * 在 CLI / phpdbg / 非 HTML 响应环境下输出纯文本，无需手动加 <pre>。
  */
 class Dump
 {
@@ -18,6 +18,20 @@ class Dump
      * @var bool|null
      */
     private static $html;
+
+    /**
+     * 单次输出的最大字节数，0 表示不限制。
+     *
+     * @var int
+     */
+    private static $maxOutputLength = 0;
+
+    /**
+     * pd() 终止脚本时使用的退出码。
+     *
+     * @var int
+     */
+    private static $exitCode = 0;
 
     /**
      * 格式化打印一个或多个变量。
@@ -33,11 +47,12 @@ class Dump
      * 格式化打印一个或多个变量后终止脚本。
      *
      * @param mixed ...$vars 需要打印的变量，为空时打印 null
+     * @return never
      */
     public static function pd(...$vars)
     {
         self::p(...$vars);
-        exit;
+        exit(self::$exitCode);
     }
 
     /**
@@ -70,6 +85,26 @@ class Dump
     }
 
     /**
+     * 限制单个变量的输出长度，超出部分会被截断并附带提示。
+     *
+     * @param int $bytes 最大字节数，传入 0 或负数表示不限制
+     */
+    public static function setMaxOutputLength(int $bytes = 0): void
+    {
+        self::$maxOutputLength = $bytes > 0 ? $bytes : 0;
+    }
+
+    /**
+     * 设置 pd() 终止脚本时使用的退出码。
+     *
+     * @param int $code 退出码，默认 0
+     */
+    public static function setExitCode(int $code = 0): void
+    {
+        self::$exitCode = $code;
+    }
+
+    /**
      * 当前是否以 HTML 格式输出。
      */
     public static function isHtml(): bool
@@ -78,7 +113,39 @@ class Dump
             return self::$html;
         }
 
-        return PHP_SAPI !== 'cli' && PHP_SAPI !== 'phpdbg';
+        if (PHP_SAPI === 'cli' || PHP_SAPI === 'phpdbg') {
+            return false;
+        }
+
+        return self::isHtmlResponse();
+    }
+
+    /**
+     * 根据响应头与 Accept 判断当前请求是否期望 HTML。
+     */
+    private static function isHtmlResponse(): bool
+    {
+        foreach (headers_list() as $header) {
+            if (stripos($header, 'content-type:') !== 0) {
+                continue;
+            }
+
+            return stripos($header, 'text/html') !== false
+                || stripos($header, 'application/xhtml+xml') !== false;
+        }
+
+        $accept = '';
+        if (isset($_SERVER['HTTP_ACCEPT']) && is_string($_SERVER['HTTP_ACCEPT'])) {
+            $accept = $_SERVER['HTTP_ACCEPT'];
+        }
+
+        // 明确指定了非 HTML 的 Accept（如 application/json）时按纯文本输出
+        if ($accept !== '' && stripos($accept, '*/*') === false) {
+            return stripos($accept, 'text/html') !== false
+                || stripos($accept, 'application/xhtml+xml') !== false;
+        }
+
+        return true;
     }
 
     /**
@@ -91,6 +158,12 @@ class Dump
         ob_start();
         var_dump($var);
         $dump = (string) ob_get_clean();
+
+        if (self::$maxOutputLength > 0 && strlen($dump) > self::$maxOutputLength) {
+            $originalLength = strlen($dump);
+            $dump = substr($dump, 0, self::$maxOutputLength)
+                . "\n... 输出已截断（原始长度 " . $originalLength . " 字节）\n";
+        }
 
         if (!self::isHtml()) {
             return $dump;

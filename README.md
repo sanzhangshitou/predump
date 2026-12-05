@@ -20,7 +20,7 @@ p($arr);   // 格式化打印
 pd($arr);  // 格式化打印后终止脚本
 ```
 
-浏览器中输出带 `<pre>` 的 HTML，并对内容做转义；命令行中输出纯文本，不会混入 HTML 标签。
+浏览器中输出带 `<pre>` 的 HTML，并对内容做转义；命令行中输出纯文本，不会混入 HTML 标签。非 HTML 响应（如 JSON 接口）不会额外包裹 `<pre>`，避免污染响应内容。
 
 支持一次打印多个变量：
 
@@ -37,19 +37,23 @@ p($request->all(), $user, $errors);
 | `Dump::format(...$vars)` | 返回格式化后的字符串，不直接输出 |
 | `Dump::setHtml(?bool $enabled = null)` | 指定输出格式：`true` 为 HTML、`false` 为纯文本、`null` 自动判断 |
 | `Dump::isHtml()` | 当前是否以 HTML 格式输出 |
+| `Dump::setMaxOutputLength(int $bytes = 0)` | 限制单个变量的输出字节数，超出部分截断并提示，`0` 表示不限制 |
+| `Dump::setExitCode(int $code = 0)` | 设置 `pd()` 终止脚本时的退出码，默认 `0` |
 
 ## 特性
 
-- 自动识别运行环境（CLI / phpdbg / 浏览器）
+- 自动识别运行环境（CLI / phpdbg / 浏览器 / 非 HTML 响应）
 - HTML 输出自动转义，避免被打印内容破坏页面结构
 - 支持一次打印多个变量，未传参数时打印 `null`
 - 可通过 `Dump::format()` 获取字符串，便于日志或接口调试
+- 支持限制输出长度与自定义退出码，避免超大变量拖垮页面或日志
 - 兼容 PHP 7.2+，无第三方依赖
 
 ## 测试
 
 ```bash
-composer test
+composer test     # PHPUnit
+composer analyse  # PHPStan 静态分析
 ```
 
 ## 更新日志

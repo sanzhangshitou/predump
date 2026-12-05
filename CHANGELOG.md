@@ -2,6 +2,19 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### 新增
+
+- 新增 `Dump::setMaxOutputLength()`，可限制单个变量的输出字节数并提示截断
+- 新增 `Dump::setExitCode()`，可自定义 `pd()` 终止脚本时的退出码
+- 测试迁移到 PHPUnit，新增 `tests/` 测试套件
+- 新增 PHPStan 静态分析配置与 CI 检查
+
+### 变更
+
+- 非 CLI 环境下根据响应 `Content-Type` 与 `Accept` 判断是否输出 HTML，避免 JSON 接口被 `<pre>` 污染
+
 ## [1.1.0] - 2026-12-05
 
 ### 新增
